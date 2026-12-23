@@ -20,7 +20,7 @@ h1{font-size:6.4vw;line-height:.92;margin:30px auto;text-wrap:balance;overflow-w
 .controls{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#000b;border-radius:5px;opacity:0;transition:opacity .2s}
 .feature:hover .controls,.feature:focus-within .controls{opacity:1}
 #choices{display:flex}#choices button{padding:5px}#choices img{width:30px;height:40px;object-fit:cover}
-#choices [aria-pressed=true] img{outline:2px solid white}#motion{white-space:nowrap;font-size:12px}
+#choices [aria-pressed=true] img{outline:2px solid white}
 nav,aside{display:flex;align-items:center;gap:4px;background:#101010;padding:14px 2vw}
 nav{position:sticky;top:0;z-index:2;border-bottom:1px solid #333}
 nav button{color:#bbb;border-radius:40px}nav button:hover,nav button[aria-pressed=true]{background:#303030;color:white}
@@ -50,7 +50,7 @@ main{columns:2}nav,aside{font-size:13px}aside{flex-wrap:wrap}button,a{padding:8p
 </style>
 <header><div class="intro"><h1>The Lara<br>Family</h1><p>Family portraits</p>
 <p class="credit">Casanova Concepts</p><p class="count">151 photographs</p></div>
-<div class="feature"><button id="cover"></button><div class="controls"><div id="choices" role="group" aria-label="Featured photographs"></div><button id="motion"></button></div></div></header>
+<div class="feature"><button id="cover"></button><div class="controls"><div id="choices" role="group" aria-label="Featured photographs"></div></div></div></header>
 <nav><button id="all">All</button><button id="fav"></button><a id="bulk" download="Lara.zip" href="../Lara.zip">Download all</a></nav>
 <p id="note" hidden>Tap the heart on a photo to save it to your favorites on this device.</p><h2>Photographs</h2><main></main>
 <footer><p>Favorites are saved in this browser.</p><a href="#">Back to top ↑</a></footer>
@@ -58,4 +58,4 @@ main{columns:2}nav,aside{font-size:13px}aside{flex-wrap:wrap}button,a{padding:8p
 <section><img id="large" alt="Family portrait"></section>
 <button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button>
 <aside><span id="file"></span><button id="save"></button><a id="single" download>↓ Download</a></aside></dialog>
-<script src="collection.js"></script><script src="zip.js"></script><script src="gallery.js?v=5"></script></html>
+<script src="collection.js"></script><script src="zip.js"></script><script src="gallery.js?v=6"></script></html>
