@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>The Lara Family · Casanova Concepts</title>
+<style>
+*{box-sizing:border-box}body,dialog{background:#191612;color:#f7efe3;margin:0;font:14px system-ui}header,footer{text-align:center;padding:48px 0 34px}small{font:11px system-ui;letter-spacing:.28em;color:#dfbf8e;text-transform:uppercase}h1{font:normal clamp(42px,7vw,96px)/1.1 Didot,Georgia;margin:16px 0 8px}i{font:italic 20px Georgia;color:#d9be98}button,a{color:inherit;background:none;border:0;font:inherit;cursor:pointer;text-decoration:none;padding:13px 10px}button:hover,a:hover,[aria-pressed=true]{color:#ecc486}img{display:block;width:100%;height:auto}#cover{display:block;width:min(94%,1060px);margin:32px auto 0;padding:0}#cover img{max-height:70vh;object-fit:contain}
+nav,aside{display:flex;align-items:center;padding:6px 3%;gap:6px;background:#191612fa}nav{position:sticky;top:0;z-index:2;border-block:1px solid #453b30}nav :last-child,aside :last-child{margin-left:auto}main{padding:22px 3%;columns:4 295px;column-gap:14px}article{position:relative;break-inside:avoid;margin-bottom:14px}article button:first-child{display:block;width:100%;padding:0;cursor:zoom-in}.heart,#prev,#next{position:absolute;background:#15110d88;color:white;border-radius:50%;width:42px;height:42px;line-height:1;padding:0;font-size:24px;top:10px;right:10px}.heart[aria-pressed=true]{color:#f6ce91}p{text-align:center;color:#cbbca9}dialog{padding:0;border:0;width:100%;max-width:none;height:100dvh;max-height:none;background:#100e0b}dialog[open]{display:grid;grid-template-rows:auto 1fr auto}body:has(dialog[open]){overflow:hidden}section{overflow:auto;min-height:0}#large{height:100%;object-fit:contain;cursor:zoom-in}#large.big{width:200%;height:auto;cursor:zoom-out}#prev,#next{top:48%;font-size:34px}#prev{left:10px}aside{justify-content:center}aside :first-child{margin-right:auto}
+@media(max-width:640px){main{columns:2;column-gap:6px;padding:10px 2%}article{margin-bottom:6px}body,dialog{font-size:12px}button,a{padding:14px 5px}.heart{top:4px;right:4px;width:34px;height:34px;font-size:20px}header{padding:36px 0 22px}nav,aside{gap:2px}#cover{margin-top:24px}}
+</style>
+<header><small>Casanova Concepts</small><h1>The Lara Family</h1><i>Family portraits</i>
+<button id="cover"><img alt="Open the family portrait"></button></header>
+<nav><button id="all">All 151</button><button id="fav"></button><a id="bulk" download="Lara.zip" href="../Lara.zip">↓ Download all</a></nav>
+<p id="note" hidden>Tap the heart on a photo to save it to your favorites on this device.</p><main></main>
+<footer><small>Casanova Concepts</small><p>Favorites are saved in this browser.</p><a href="#">Back to top ↑</a></footer>
+<dialog aria-label="Photo viewer"><aside><span id="counter"></span><button id="play">Slideshow</button><button id="zoom">Zoom</button><button id="exit">Close ×</button></aside>
+<section><img id="large" alt="Family portrait"></section>
+<button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button>
+<aside><span id="file"></span><button id="save"></button><a id="single" download>↓ Download</a></aside></dialog>
+<script src="collection.js"></script><script src="zip.js"></script><script src="gallery.js"></script></html>
