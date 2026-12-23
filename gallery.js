@@ -4,20 +4,16 @@ try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
 const full=i=>''+photos[i][0]
 
 const picks=[15,45,65,90,110]
-const cover=$('#cover'), choices=$('#choices')
+const cover=$('#cover')
 let featured=0,cycling=!matchMedia('(prefers-reduced-motion: reduce)').matches,interval,originX
-for(const [j,i] of picks.entries()){
+for(const i of picks){
  const img=new Image();img.alt='';img.src='preview-'+photos[i][0]
- const thumb=document.createElement('button')
- thumb.setAttribute('aria-label','Preview '+(j+1))
- thumb.append(img.cloneNode());thumb.onclick=()=>{selectPreview(j)}
- choices.append(thumb);cover.append(img)
+ cover.append(img)
 }
 function selectPreview(j){
  featured=(j+picks.length)%picks.length
  Array.from(cover.children).forEach((img,k)=>{
   img.classList.toggle('on',k===featured)
-  choices.children[k].setAttribute('aria-pressed',k===featured)
  })
  cover.setAttribute('aria-label','Open featured photograph '+(featured+1))
  clearInterval(interval)
