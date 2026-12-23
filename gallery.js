@@ -1,9 +1,37 @@
-const $=s=>document.querySelector(s), dlg=$('dialog'), hero=5,key='lara-favorites-v1'
+const $=s=>document.querySelector(s), dlg=$('dialog'), key='lara-favorites-v1'
 let saved=new Set(),filter=false,current=0,timer,sequence
 try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
 const full=i=>''+photos[i][0]
-$('#cover img').src=full(hero)
-$('#cover').onclick=()=>{render(false);openPhoto(hero)}
+
+const picks=[15,45,65,90,110]
+const cover=$('#cover'), choices=$('#choices'), motion=$('#motion')
+let featured=0,cycling=!matchMedia('(prefers-reduced-motion: reduce)').matches,interval,originX
+for(const [j,i] of picks.entries()){
+ const img=new Image();img.alt='';img.src='preview-'+photos[i][0]
+ const thumb=document.createElement('button')
+ thumb.setAttribute('aria-label','Preview '+(j+1))
+ thumb.append(img.cloneNode());thumb.onclick=()=>{cycling=false;selectPreview(j)}
+ choices.append(thumb);cover.append(img)
+}
+function selectPreview(j){
+ featured=(j+picks.length)%picks.length
+ Array.from(cover.children).forEach((img,k)=>{
+  img.classList.toggle('on',k===featured)
+  choices.children[k].setAttribute('aria-pressed',k===featured)
+ })
+ cover.setAttribute('aria-label','Open featured photograph '+(featured+1))
+ motion.textContent=cycling?'Ⅱ  Pause':'▷  Play'
+ motion.hidden=picks.length<2
+ clearInterval(interval)
+ if(cycling&&picks.length>1&&!dlg.open&&!document.hidden)interval=setInterval(()=>selectPreview(featured+1),5000)
+}
+motion.onclick=()=>{cycling=!cycling;selectPreview(featured)}
+cover.onclick=()=>{clearInterval(interval);render(false);openPhoto(picks[featured])}
+cover.ontouchstart=e=>originX=e.touches[0].clientX
+cover.ontouchend=e=>{let dx=originX-e.changedTouches[0].clientX;if(Math.abs(dx)>45){e.preventDefault();cycling=false;selectPreview(featured+Math.sign(dx))}}
+document.addEventListener('visibilitychange',()=>selectPreview(featured))
+dlg.addEventListener('close',()=>selectPreview(featured))
+selectPreview(0)
 function mark(el,i){
  const yes=saved.has(i)
  el.textContent=(yes?'♥':'♡')+(el.id==='save'?' Favorite':'')

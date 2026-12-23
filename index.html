@@ -12,14 +12,38 @@ nav [aria-pressed=true],nav a:hover,footer a:hover,aside button:hover,aside a:ho
 .heart,#prev,#next{box-shadow:0 1px 6px #0002}
 .heart:hover,#prev:hover,#next:hover{transform:scale(1.06)}
 @media(max-width:640px){i{font-size:12px}small{font-size:10px}}
+
+.brand{display:block;width:155px;aspect-ratio:3.45;overflow:hidden;margin:auto;position:relative}
+.brand img{position:absolute;width:137%;left:-18%;top:50%;transform:translateY(-50%);filter:invert(1)}
+footer .brand{width:120px}
+header{display:grid;grid-template-columns:1fr 47%;align-items:center;padding:0;max-width:1650px;margin:auto}
+.intro{padding:42px 5%;min-width:0}
+h1{font-size:clamp(46px,6.6vw,108px);text-wrap:balance;margin:42px auto 20px}
+#cover{position:relative;width:100%;height:min(80svh,940px,68vw);margin:0;overflow:hidden;touch-action:pan-y}
+#cover img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 34%;opacity:0;transition:opacity .85s}
+#cover img.on{opacity:1}
+#choices{display:flex;justify-content:center;gap:clamp(5px,.8vw,14px);align-items:center;margin:44px auto 0}
+#choices button{padding:0;width:clamp(36px,4.2vw,72px)}
+#choices img{aspect-ratio:4/5;object-fit:cover}
+#choices [aria-pressed=true]{outline:1px solid black;outline-offset:3px}
+#motion{margin:13px auto 0;font:11px system-ui;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:720px){
+header{display:flex;flex-direction:column;padding-bottom:100px;position:relative}
+.intro{padding:24px 4% 20px;width:100%}
+.brand{width:115px}h1{font-size:clamp(40px,10vw,68px);margin:16px auto 8px}
+#cover{height:min(56svh,135vw)}
+#choices,#motion{position:absolute;left:0;right:0;margin:0 auto}
+#choices{bottom:36px;gap:12px}#motion{bottom:0;padding:10px;width:max-content}
+}
+@media(prefers-reduced-motion:reduce){#cover img{transition:none}}
 </style>
-<header><small>Casanova Concepts</small><h1>The Lara Family</h1><i>Family portraits</i>
-<button id="cover"><img alt="Open the family portrait"></button></header>
+<header><div class="intro"><span class="brand"><img src="casanova.jpg" alt="Casanova Concepts"></span><h1>The Lara Family</h1><i>Family portraits</i>
+<div id="choices" role="group" aria-label="Featured photographs"></div><button id="motion"></button></div><button id="cover"></button></header>
 <nav><button id="all">All 151</button><button id="fav"></button><a id="bulk" download="Lara.zip" href="../Lara.zip">↓ Download all</a></nav>
 <p id="note" hidden>Tap the heart on a photo to save it to your favorites on this device.</p><main></main>
-<footer><small>Casanova Concepts</small><p>Favorites are saved in this browser.</p><a href="#">Back to top ↑</a></footer>
+<footer><span class="brand"><img src="casanova.jpg" alt="Casanova Concepts"></span><p>Favorites are saved in this browser.</p><a href="#">Back to top ↑</a></footer>
 <dialog aria-label="Photo viewer"><aside><span id="counter"></span><button id="play">Slideshow</button><button id="zoom">Zoom</button><button id="exit">Close ×</button></aside>
 <section><img id="large" alt="Family portrait"></section>
 <button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button>
 <aside><span id="file"></span><button id="save"></button><a id="single" download>↓ Download</a></aside></dialog>
-<script src="collection.js"></script><script src="zip.js"></script><script src="gallery.js"></script></html>
+<script src="collection.js"></script><script src="zip.js"></script><script src="gallery.js?v=5"></script></html>
